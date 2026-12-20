@@ -61,7 +61,7 @@ resource "aws_security_group_rule" "msk_egress_all" {
 
 resource "aws_msk_cluster" "default" {
   cluster_name           = local.name
-  kafka_version          = "3.5.1"
+  kafka_version          = "3.9.x"
   number_of_broker_nodes = 2
   configuration_info {
     arn      = aws_msk_configuration.default.arn

@@ -2,12 +2,13 @@ import os
 import json
 from datetime import datetime
 from kafka import KafkaProducer
+from kafka.sasl.oauth import AbstractTokenProvider
 import socket
 
 from aws_msk_iam_sasl_signer import MSKAuthTokenProvider
 
 
-class MSKTokenProvider():
+class MSKTokenProvider(AbstractTokenProvider):
     def token(self):
         token, _ = MSKAuthTokenProvider.generate_auth_token('us-east-1')
         return token
